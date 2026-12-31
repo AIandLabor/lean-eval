@@ -1,0 +1,17 @@
+id = "ringel_tree_packing_large_n"
+title = "Ringel's tree packing conjecture for large n"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.RingelTreePacking"
+holes = ["ringel_tree_packing_large_n"]
+submitter = "AIandLabor"
+source = "R. Montgomery, A. Pokrovskiy, and B. Sudakov, A proof of Ringel's conjecture, Geom. Funct. Anal. 31 (2021), 663–720, https://doi.org/10.1007/s00039-021-00576-2 (arXiv:2001.02665), Theorem 1.2."
+notes = """
+Theorem 1.2 of Montgomery, Pokrovskiy, and Sudakov: for every sufficiently large n and every tree T with n edges (n + 1 vertices), the complete graph K_{2n+1} can be decomposed into 2n + 1 edge-disjoint copies of T. Each copy is represented by an injective embedding f_i : Fin (n + 1) ↪ Fin (2 * n + 1), and copyAdj T (f i) u v holds when {u, v} is the image of an edge of T under f_i. Covering every distinct pair u ≠ v and pairwise edge-disjointness of the 2n + 1 copies partition E(K_{2n+1}) into 2n + 1 isomorphic copies of T.
+"""
+informal_solution = """
+Montgomery, Pokrovskiy, and Sudakov reduce Ringel's conjecture to finding a rainbow copy of any n-edge tree T in the near-distance (ND) edge-colouring of K_{2n+1} (where edges of cyclic distance d ∈ {1, ..., n} get colour d), whose 2n + 1 cyclic shifts then decompose K_{2n+1} (also proving Kotzig's conjecture for large n). The rainbow embedding is constructed via randomized embedding combined with distributive absorption, splitting into three structural cases depending on the tree's leaves, bare paths, and star-like components.
+"""
