@@ -1,0 +1,15 @@
+id = "cp_regularity_p_poisson"
+title = "Lee–Oh: C^{p′} regularity for weak solutions of the p-Poisson equation"
+module = "LeanEval.Analysis.CpRegularityPPoisson"
+holes = ["CpRegularityPPoisson.cp_regularity_p_poisson"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Taehun Lee and Jehan Oh, Proof of the C^{p′}-regularity conjecture, arXiv:2612.21067v1 (13 December 2026), Theorem 1.1. Proves the C^{p′}-regularity conjecture for every n ≥ 2 and every p > 2."
+notes = "The domain is the Euclidean unit ball in EuclideanSpace ℝ (Fin n). Membership in W^{1,p}(B₁) is recorded as MemLp of u and of its gradient, together with ContDiffOn ℝ 1 on the ball; the paper identifies every weak solution with its continuously differentiable representative (Lemma 2.1). The weak form is ∫ |Du|^{p-2} Du · Dφ = ∫ f φ for smooth compactly supported test functions, with Du = gradient u and |ξ|^{p-2} ξ written pFlux. The bound f ∈ L^∞ is MemLp f ⊤. Local C^{1,α} regularity is recorded as Hölder continuity of the gradient on every compact subset of the unit ball, and the quantitative claim is the C^{1,α} norm on the closed half ball, defined as sup |u| + sup |Du| + [Du]_{C^{0,α}}. The L^p norm is the integral formula (∫ |u|^p)^{1/p}, and the L^∞ norm is (eLpNorm f ⊤).toReal. The constant C depends only on n and p, which is expressed by placing the existential quantifier before u and f. The exponent 1/(p-1) is optimal by the example u(x) = |x|^{p/(p-1)}."
+informal_solution = """
+Lee and Oh (arXiv:2612.21067v1) reduce Theorem 1.1 to a Liouville theorem for entire p-harmonic functions. Classical interior estimates (Lemma 2.1) give some Hölder exponent, and a blow-up argument produces, from a failure of the sharp estimate, a non-affine entire p-harmonic function whose gradient is globally Hölder. Sections 3–6 rule out such functions. For p near 2 a weighted Hessian estimate in Gaussian variables gives an exponent strictly larger than 1/(p-1). For the remaining exponents a two-point maximum principle produces a matrix inequality of size independent of the dimension; two of those inequalities are checked by a computer-assisted covering with interval arithmetic. The Liouville theorem yields an interior C^{1,α} estimate for p-harmonic functions with α > 1/(p-1), and the perturbation argument of Araújo–Teixeira–Urbano upgrades this to the sharp exponent 1/(p-1) for bounded right-hand sides, including the norm bound of Theorem 1.1.
+"""
