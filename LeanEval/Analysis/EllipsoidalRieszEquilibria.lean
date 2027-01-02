@@ -58,7 +58,7 @@ def IsSymPosDef {N : ℕ} (Λ : Matrix (Fin N) (Fin N) ℝ) : Prop :=
 Theorem A (Goudon 2026):
 Let `N ≥ 2` and `s ∈ (0,1)`. For every symmetric positive definite `Λ`, there exist
 positive semi-axes `α` and an orthogonal matrix `R` diagonalizing `Λ` such that the
-rotated Barenblatt profile `x ↦ ϱ_α(Rᵀ x)` is the density of the unique minimizer of
+rotated Barenblatt profile `x ↦ ϱ_α(Rᵀ x)` is the density of a minimizer of
 `ℰ_Λ` among probability measures.
 -/
 @[eval_problem]
