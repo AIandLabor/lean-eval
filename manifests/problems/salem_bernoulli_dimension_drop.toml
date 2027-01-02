@@ -1,5 +1,5 @@
 id = "salem_bernoulli_dimension_drop"
-title = "Cheng–Fang–Ma–Zhang: dimension drop for Salem Bernoulli convolutions"
+title = "Cheng–Fang–Ma–Zhang: for a Salem Bernoulli convolution, either D_q = D_s = 1 or 0 < D_q < D_s ≤ 1"
 module = "LeanEval.Probability.SalemBernoulliDimensionDrop"
 holes = ["SalemBernoulliDimensionDrop.salem_bernoulli_dimension_drop"]
 status = "draft"
@@ -12,7 +12,7 @@ source = "Guozheng Cheng, Xiang Fang, Xueqing Ma and Hongli Zhang, Dimension Dro
 notes = """
 Theorem A states: for a Salem number β ∈ (1, 2) and 0 < p < 1, for every 1 ≤ s < q ≤ ∞, exactly one of D_q = D_s = 1 and 0 < D_q < D_s ≤ 1 holds. The orders s and q are encoded in WithTop ℝ, so that ∞ is included and q ≤ ∞ is automatic.
 The Bernoulli convolution ν_{β,p} is the law of ∑_{j ≥ 0} U_j β^{-j}, where the U_j are independent Bernoulli digits with parameter p (equation (I.a)). By (I.b), D_q = h_q(p) / log β, where h_q(p) is the order-q entropy rate of S_n = ∑_{j=0}^{n-1} U_j β^j. The Lean definition uses this entropy-rate formula. The paper notes that the measure is exact dimensional, with Hausdorff dimension D_1, and that the order-two Rényi dimension agrees with the correlation dimension defined through energy.
-The Rényi entropy of order q ∈ (1, ∞) is (1/(1-q)) log ∑ a(x)^q. At the endpoints, H_1 is the Shannon entropy and H_∞ = -log max a(x). The limits defining the entropy rates exist by Proposition 2.1 and Theorem 2.3.
+The Rényi entropy of order q ∈ (1, ∞) is (1/(1-q)) log ∑ a(x)^q. At the endpoints, H_1 is the Shannon entropy and H_∞ = -log max a(x). The limits defining the entropy rates exist by Proposition 2.1 and Theorem 2.3. The Lean definitions use liminf, which equals the limit whenever the limit exists, so this agrees with (I.b). The two alternatives are mutually exclusive, since one asserts D_q = D_s and the other asserts D_q < D_s, so the inclusive disjunction in Lean is exactly the paper's 'exactly one'.
 A Salem number is a real algebraic integer β > 1 all of whose other conjugates have modulus at most 1, with at least one conjugate of modulus 1. Such a minimal polynomial has even degree at least 4, which is included in IsSalemNumber.
 The theorem does not assert that D_1 = 1 implies D_q = 1 for every q > 1. This is a preprint.
 """
