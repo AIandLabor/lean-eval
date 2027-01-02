@@ -1,0 +1,11 @@
+id = "ellipsoidal_riesz_equilibria"
+title = "Goudon: ellipsoidal equilibria for anisotropic Riesz energies with quadratic confinement"
+module = "LeanEval.Analysis.EllipsoidalRieszEquilibria"
+holes = ["EllipsoidalRieszEquilibria.ellipsoidal_riesz_equilibria"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Thierry Goudon, Ellipsoidal equilibria for anisotropic Riesz energies with quadratic confinement, arXiv:2612.50968v1 (31 December 2026), Theorem A."
