@@ -1,5 +1,5 @@
 id = "quintic_newton_entropy_monotone"
-title = "Balibrea–Oliveira: monotonicity of entropy in a quintic Newton family"
+title = "Balibrea–Oliveira: the topological entropy of the quintic Newton family is nondecreasing on (0, c_*)"
 module = "LeanEval.Dynamics.QuinticNewtonEntropy"
 holes = ["QuinticNewtonEntropy.quintic_newton_entropy_monotone"]
 status = "draft"
@@ -8,4 +8,22 @@ group = "formalization-evaluation"
 statement_revision = 1
 tags = []
 submitter = "AIandLabor"
-source = "Francisco Balibrea and Henrique M. Oliveira, Monotonicity of entropy in a quintic Newton family, arXiv:2612.50816v1 (31 December 2026), Theorem 2.1."
+source = "Francisco Balibrea and Henrique M. Oliveira, Monotonicity of entropy in a quintic Newton family, arXiv:2612.50816v1 (31 December 2026), Theorem 2.1 (p. 4, proved on p. 15). Preprint."
+notes = """
+Theorem 2.1 states that the function h is nondecreasing on (0, c_*). Here c_* = 5 · 2^{-8/5}, the right endpoint of the maximal interval of positive parameters for which p_c(x) = x^5 - c x + 1 has a unique real root (Section 2.1, equation (1)). The Lean statement is MonotoneOn entropy (Set.Ioo 0 cStar), which is exactly nondecreasing on the open interval (0, c_*). The endpoints are excluded, as in the paper.
+The map is F_c(x) = (4x^5 - 1)/(5x^4 - c), the Newton map of p_c. It is considered on the real projective line, the circle R ∪ {∞}. ProjectiveLine is OnePoint ℝ. At a pole, where 5x^4 = c, and at infinity, the continuous extension sends the point to infinity; infinity is fixed, and the leading term 4/5 shows that F_c(∞) = ∞.
+The paper defines h(c) by the cylinder formula h(c) = lim (1/n) log ℓ_n(F_c) (equation (3)), and Lemma 7.2 identifies this with the topological entropy. The Lean definition uses Bowen's separated-set definition, which gives the same topological entropy: entropy c = liminf as δ ↓ 0 of limsup as n → ∞ of (1/n) log s_n(c, δ), where s_n(c, δ) is the largest cardinality of a set whose distinct points satisfy d_{n,c}(x, y) > δ, and d_{n,c} is the maximum of the chordal distances along the first n iterates. The chordal distance is |x - y| / sqrt((1 + x^2)(1 + y^2)), with the usual limiting formula when one point is infinity. Replacing the strict inequality δ < d by δ ≤ d, or liminf by the limit, does not change the entropy. All logarithms are natural, as in the paper.
+Prior work: Balibrea, Freitas and Sousa Ramos [3, Theorem 4 and Corollary 2] and Balibrea [2, Theorem 3.1] stated this monotonicity. The present paper says that it supplies the full parameter argument, proving the orientation of critical relations on which that extension of Tsujii's argument depends. This is a preprint.
+Not formalized: the continuity of h on (0, c_*), the exact values in Section 3.3, and the asymptotic behaviour near 0 in Proposition 3.2.
+"""
+informal_solution = """
+Francisco Balibrea and Henrique M. Oliveira, arXiv:2612.50816v1, Sections 2–7. The entropy h(c) is the topological entropy of the Newton map F_c on the real projective line.
+Step 1 (cylinders; Section 2.2, Definition 2 and equation (3)). The five monotone branches determine cylinders C_c(w), and ℓ_n(F_c) is the number of admissible words of length n. The entropy is h(c) = lim (1/n) log ℓ_n(F_c), the limit existing by submultiplicativity.
+Step 2 (kneading reduction; Section 3, Definitions 3–5 and Proposition 3.1). One-sided germs, the signed boundary and signed itineraries produce a scalar determinant D_{F_c}(t). By the homological reduction of Oliveira [15, Theorem 3.2] and the comparison with the kneading determinant of Rugh and Tan, the first positive zero of this determinant is e^{-h(c)}.
+Step 3 (change of parameter; Section 4.1). A conjugacy x = s z replaces c by a parameter α, and the real critical points are fixed at −1 and 0. The interval (0, c_*) corresponds to an interval of α, and the correspondence is increasing, so it is enough to prove monotonicity in α.
+Step 4 (local family and coordinates; Section 4.2, Lemmas 4.1 and 4.2). On a slice of rational maps with the same critical-point pattern, Lemma 4.1 says that the six critical values are local holomorphic coordinates. Lemma 4.2 says that a matrix B(α) comparing the Newton curve with these coordinates is invertible on the parameter interval.
+Step 5 (orientation; Sections 5 and 6, Lemma 5.1 and Proposition 6.1). Critical relations and first critical encounters are defined in Definitions 6 and 7. Using holomorphic motions and the transversality theorems of Levin, Shen and van Strien [9, Theorem 3.2; 10, Theorem 4.1 and Proposition 4.2], Lemma 5.1 controls the sign of the determinant at a first critical encounter. Proposition 6.1 concludes that the orientation quantity Q_d(α) is negative at every first critical encounter along the Newton curve.
+Step 6 (turning points; Section 7.1, Lemma 7.1). Let q_n(α) be the number of turning points of the n-th iterate, counted as preimages of the critical set {−1, 0}. Lemma 7.1 proves that q_n is nondecreasing: the count is locally constant away from first critical encounters, and at each such encounter the local expansion T_α(x) − d = Δ(α) + γ x^4 + ⋯ together with Proposition 6.1 shows that two new real preimages appear only for larger parameters. Persistent continuations and compactness give q_n(α_0−) = q_n(α_0) ≤ q_n(α_0+).
+Step 7 (comparison of growth rates; Section 7.2, Lemma 7.2). The cylinder partition also cuts at the poles and at infinity. Lemma 7.2 proves q_n ≤ ℓ_n(F_c) ≤ (2n M_0 + 4) q_n, so the difference of the logarithms divided by n tends to 0, and h(c) = lim (1/n) log q_n(α(c)).
+Step 8 (conclusion; proof of Theorem 2.1, p. 15). If β_1 < β_2, then α(β_1) < α(β_2). Lemma 7.1 gives q_n(α(β_1)) ≤ q_n(α(β_2)) for every n. Lemma 7.2 and passage to the limit give h(β_1) ≤ h(β_2).
+"""
