@@ -1,0 +1,30 @@
+id = "moran_three_digit_spectrality"
+title = "Zhang: a three-digit planar Moran measure is spectral if and only if (k_i - k_j)(k̃_i - k̃_j) > 0 for all i ≠ j"
+module = "LeanEval.Analysis.MoranThreeDigitSpectrality"
+holes = ["MoranThreeDigitSpectrality.moran_three_digit_spectrality"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Meng-Meng Zhang, Spectrality of Moran measures with three digits in R^2, arXiv:2612.50647v1 (31 December 2026), the equivalence stated in the abstract; necessity is Theorem 3.1 (Section 3), and the converse is proved in Section 4. Preprint."
+notes = """
+The abstract states that the Moran measure μ_{M_n},{D_n} is a spectral measure if and only if (k_i - k_j)(k̃_i - k̃_j) > 0 for all i ≠ j ≥ 1, where k_n = v_3(p_1 ⋯ p_n / (3 a_n)) and k̃_n = v_3(q_1 ⋯ q_n / (3 b_n)). Theorem 3.1 is the necessity: if μ is spectral, then the inequality holds. Section 4 proves the converse under the same standing assumptions (1.2).
+The standing assumptions are that p_n, q_n, a_n, b_n are positive integers and that there are finite constants U, V, A_0, B_0 > 0, independent of n, with 1 ≤ a_n < p_n ≤ U, 1 ≤ b_n < q_n ≤ V, a_n ≤ A_0 and b_n ≤ B_0 for all n ≥ 1. In particular p_n, q_n ≥ 2.
+M_n = diag(p_n, q_n) and D_n = {(0,0), (a_n, 0), (0, b_n)}. The measure (1.1) is the infinite convolution of the uniform measures on (M_1 ⋯ M_n)^{-1} D_n. The Lean definition is the law of the random series ∑_{n ≥ 1} (M_1 ⋯ M_n)^{-1} d_n, where each d_n is chosen uniformly from D_n. The partial sums are partialPoint, and the limit exists because p_n, q_n ≥ 2.
+A spectral measure is a Borel probability measure for which some countable Λ makes {exp(2π i ⟨λ, x⟩) : λ ∈ Λ} an orthonormal basis of L^2(μ). The Fourier convention is the paper's, with 2π in the exponent. Orthonormality is the vanishing of the integrals of products of distinct characters and the normalization of each character. Completeness is stated as: a function in L^2(μ) orthogonal to every character from Λ vanishes μ-almost everywhere. Since each character has modulus 1 and μ is a probability measure, the normalization is automatic, but it is recorded.
+The sequences are indexed from 1 in the paper. The Lean sequences are functions on ℕ, and the hypotheses and the conclusion are restricted to indices at least 1.
+v_3 is the 3-adic valuation on nonzero rationals, v_3(u/v) = v_3(u) - v_3(v). padicValRat3 encodes this from the numerator and denominator.
+Not formalized: the one-dimensional jumping digit sets of Section 5. This is a preprint.
+"""
+informal_solution = """
+Meng-Meng Zhang, arXiv:2612.50647v1, Sections 2–4.
+Step 1 (zeros of the Fourier transform; Section 2, equations (2.1)–(2.3)). The Fourier transform of μ is the product of the masks m_{D_n}(M_1^{-1} ⋯ M_n^{-1} ξ). The zero set of the mask is given by (2.2), and Z(μ̂) is the union over n of M_1 ⋯ M_n Z(m_{D_n}), which is (2.3). Orthogonality of exponentials indexed by Λ with 0 ∈ Λ means (Λ - Λ) \ {0} ⊂ Z(μ̂).
+Step 2 (spectral points and a common minimum; Lemma 2.1). If Λ is a spectrum containing 0, then Λ meets M_1 ⋯ M_n Z(m_{D_n}) for every n. Otherwise an explicit nonzero function in L^2(μ), built from the difference of two translates of the tail measure, is orthogonal to every exponential from Λ. The same lemma gives an index t that minimizes both k_n and k̃_n.
+Step 3 (necessity; Theorem 3.1, Section 3). Let s_1 = t_1 be a common minimizing index. Removing the factor η_{s_1}, one constructs two spectra Γ_1 and Γ_2 of the remaining convolution ω_{s_1}, by selecting, for each residue class, the digit that makes the first or the second coordinate divisible by 3. The construction forces the first coordinates of Γ_1 to have 3-adic order at least k_{s_1} + 1, and the second coordinates of Γ_2 to have 3-adic order at least k̃_{t_1} + 1. Lemma 2.5 then gives k_n ≥ k_{s_1} + 1 and k̃_n ≥ k̃_{t_1} + 1 for every n ≠ s_1. Thus the common minimizing index is unique, and the remaining convolution is spectral. Repeating the argument produces common indices s_r = t_r along which both sequences strictly increase. Every index is eventually selected, because otherwise a fixed integer k_j would exceed k_{s_1} + r - 1 for all r. Hence (k_i - k_j)(k̃_i - k̃_j) > 0 for i ≠ j.
+Step 4 (return indices; Section 4, Lemmas 4.2 and 4.3). Conversely, assume the inequality. Lemma 4.2 shows that max{i ≥ n : k_i ≤ k_n} = max{j ≥ n : k̃_j ≤ k̃_n}. This common value is ℓ_n, and I is the set of n with ℓ_n = n. Lemma 4.3 records the return properties of these indices.
+Step 5 (finite spectra and the difference property; Lemmas 4.4 and 4.5). Lemmas 4.4 and 4.5 control the sets U_n and the differences of candidate frequencies under the ordering hypothesis, including the residue and dimension arguments that produce finite orthogonal sets with the difference property.
+Step 6 (recursive construction; Section 4, Lemmas 4.9 and 4.10). Using the equi-positivity construction and Lemma 4.9, Lemma 4.10 shows that the relevant Fourier transforms have no zeros on the sets used to propagate spectrality. The recursive construction preserves the difference property and spectrality at every later step.
+Step 7 (passage to the infinite convolution; Section 4, Lemma 4.1). Lemma 4.1 passes from an increasing sequence of spectra of the finite approximating measures to a spectrum of μ, using Bessel's inequality and the analytic spectral criterion of Lemma 2.3. This proves that μ is spectral, and together with Theorem 3.1 gives the equivalence.
+"""
