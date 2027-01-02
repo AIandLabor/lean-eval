@@ -1,0 +1,15 @@
+id = "sharp_hanson_wright_mgf"
+title = "Skórski: sharp Hanson–Wright Laplace bound with optimal variance proxy and scale"
+module = "LeanEval.Analysis.SharpHansonWright"
+holes = ["SharpHansonWright.sharp_hanson_wright_mgf"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Maciej Skórski, A sharp Hanson–Wright inequality by diagonal tilting, arXiv:2612.51047v1 (31 December 2026), Theorem. The Laplace bound has optimal variance proxy 2‖A‖_F² and scale 2‖A‖_op; the tail bound is the Chernoff consequence stated in the same theorem."
+notes = "The coordinates are a family X : Fin n → Ω → ℝ of independent real random variables on a probability space. The hypothesis 𝔼 X_i² = 1 is the Bochner integral of X_i², and the sub-Gaussian hypothesis is 𝔼 exp(u X_i) ≤ exp(u²/2) for every real u, as in the theorem (the abstract also records that the variables are centered, which follows from the two-sided moment-generating bound together with 𝔼 X_i² = 1). The matrix A is real symmetric. The operator norm is the Euclidean operator norm of Matrix.toEuclideanCLM A, and the Frobenius norm is the square root of the sum of squared entries. The trace is Matrix.trace. Integrability of the exponential is recorded explicitly so that the Bochner integral is the expectation appearing in the paper; under the stated hypotheses this integrability holds throughout the range 2|t|‖A‖_op < 1. The tail bound is asserted for A ≠ 0 and x > 0, matching the parenthetical hypothesis of the theorem. LeanPool formalizes a Hanson–Wright tail bound with non-optimal constants; that statement is not this theorem."
+informal_solution = """
+Skórski (arXiv:2612.51047v1) reduces to t = 1 by replacing A with tA, and writes g = 1 - 2‖A‖_op. The negative diagonal is tilted: s_i = (-A_ii)_+ and B = A + diag(s_i), and each coordinate is reweighted by exp(-s_i (X_i² - 1)). The tilted coordinates remain independent. A one-dimensional comparison (the tilt lemma) replaces each tilted coordinate by a centered Gaussian of variance q_i ≤ 1, at a cost exp(s_i² / g). The resulting Gaussian quadratic form has an explicit log-moment generating function tr f(K) with f(x) = -x - (1/2) log(1 - 2x), and the matrix estimates of the paper give tr f(K) ≤ ‖B‖_F² / g. Adding the tilt cost yields the Laplace bound. Chernoff's inequality at the optimizing t gives the tail estimate. Gaussian inputs saturate both the second derivative at zero and the radius of convergence, so both parameters are optimal.
+"""
