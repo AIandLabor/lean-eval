@@ -1,0 +1,25 @@
+id = "salem_bernoulli_dimension_drop"
+title = "Cheng–Fang–Ma–Zhang: dimension drop for Salem Bernoulli convolutions"
+module = "LeanEval.Probability.SalemBernoulliDimensionDrop"
+holes = ["SalemBernoulliDimensionDrop.salem_bernoulli_dimension_drop"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Guozheng Cheng, Xiang Fang, Xueqing Ma and Hongli Zhang, Dimension Drop and Entropy Rigidity for Salem Bernoulli Convolutions, arXiv:2612.50719v1 (31 December 2026), Theorem A (p. 4). Preprint."
+notes = """
+Theorem A states: for a Salem number β ∈ (1, 2) and 0 < p < 1, for every 1 ≤ s < q ≤ ∞, exactly one of D_q = D_s = 1 and 0 < D_q < D_s ≤ 1 holds. The orders s and q are encoded in WithTop ℝ, so that ∞ is included and q ≤ ∞ is automatic.
+The Bernoulli convolution ν_{β,p} is the law of ∑_{j ≥ 0} U_j β^{-j}, where the U_j are independent Bernoulli digits with parameter p (equation (I.a)). By (I.b), D_q = h_q(p) / log β, where h_q(p) is the order-q entropy rate of S_n = ∑_{j=0}^{n-1} U_j β^j. The Lean definition uses this entropy-rate formula. The paper notes that the measure is exact dimensional, with Hausdorff dimension D_1, and that the order-two Rényi dimension agrees with the correlation dimension defined through energy.
+The Rényi entropy of order q ∈ (1, ∞) is (1/(1-q)) log ∑ a(x)^q. At the endpoints, H_1 is the Shannon entropy and H_∞ = -log max a(x). The limits defining the entropy rates exist by Proposition 2.1 and Theorem 2.3.
+A Salem number is a real algebraic integer β > 1 all of whose other conjugates have modulus at most 1, with at least one conjugate of modulus 1. Such a minimal polynomial has even degree at least 4, which is included in IsSalemNumber.
+The theorem does not assert that D_1 = 1 implies D_q = 1 for every q > 1. This is a preprint.
+"""
+informal_solution = """
+Guozheng Cheng, Xiang Fang, Xueqing Ma and Hongli Zhang, arXiv:2612.50719v1, proof of Theorem 3.11 (pp. 64–65), which proves Theorem A.
+Step 1 (positivity and monotonicity; equations (16) and (34)). For 1 ≤ s < q ≤ ∞ one has 0 < D_q ≤ D_s ≤ 1. If D_q < D_s, the second alternative 0 < D_q < D_s ≤ 1 holds.
+Step 2 (equality passes to order one; equation (34) and Lemma 2.6). Suppose D_s = D_q. Then h_u(p) = h_1(p) for every 1 ≤ u ≤ q. In particular, for v = min{q, 2} ∈ (1, ∞), one has h_v(p) = h_1(p).
+Step 3 (Lemma 3.1 and Proposition 3.10). Lemma 3.1 turns h_v(p) = h_1(p) into the asymptotic invariance condition (100). Proposition 3.10 says that (100) implies h_1(p) = log β. The proof of Proposition 3.10 compares the entropy of S_n with the entropy of a sum against an auxiliary variable Z, sums the resulting estimate, divides by n, and lets n → ∞ and then k → ∞, obtaining h_1(p) ≥ log β. Together with h_1(p) ≤ log β this gives h_1(p) = log β.
+Step 4 (conclusion). By equation (34), D_s = D_q = h_1(p) / log β = 1. Thus exactly one of the two alternatives holds.
+"""
