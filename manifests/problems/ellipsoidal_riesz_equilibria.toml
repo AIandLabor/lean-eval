@@ -1,5 +1,5 @@
 id = "ellipsoidal_riesz_equilibria"
-title = "Goudon: ellipsoidal equilibria for anisotropic Riesz energies with quadratic confinement"
+title = "Goudon: ellipsoidal minimizers of the anisotropic Riesz energy with quadratic confinement"
 module = "LeanEval.Analysis.EllipsoidalRieszEquilibria"
 holes = ["EllipsoidalRieszEquilibria.ellipsoidal_riesz_equilibria"]
 status = "draft"
@@ -8,4 +8,19 @@ group = "formalization-evaluation"
 statement_revision = 1
 tags = []
 submitter = "AIandLabor"
-source = "Thierry Goudon, Ellipsoidal equilibria for anisotropic Riesz energies with quadratic confinement, arXiv:2612.50968v1 (31 December 2026), Theorem A."
+source = "Thierry Goudon, Ellipsoidal equilibria for anisotropic Riesz energies with quadratic confinement, arXiv:2612.50968v1 (31 December 2026), Theorem A (Section 2, proved in Section 4, pp. 13–15). Preprint."
+notes = """
+Theorem A states: let N ≥ 2 and s ∈ (0, 1). For every Λ ∈ Sym⁺, there exists α = (α_1, …, α_N) ∈ (0, ∞)^N such that ϱ_α(x) = (m_{N,s} ∏_k α_k^{1/2})^{-1} [1 − ∑_k x_k^2/α_k]_+^{1-s}, with m_{N,s} = π^{N/2} Γ(2-s) / Γ(N/2 + 2 - s), defines the minimizer of ℰ_Λ over 𝒫(ℝ^N) as x ↦ ϱ_α(Rᵀ x), where R is an orthogonal matrix such that Rᵀ Λ R is diagonal.
+The energy is ℰ_Λ(μ) = (1/2) ∬ |x - y|^{2s - N} dμ(x) dμ(y) + ∫ Λx · x dμ(x), with kernel E_s(x) = |x|^{2s - N}. The Lean energy uses the Bochner integral of this kernel. For s ∈ (0, 1) the kernel is locally integrable, and the interaction and confinement terms are nonnegative, so the energy is well defined in [0, ∞] on probability measures; a measure of infinite energy cannot minimize.
+IsSymPosDef is symmetry together with positive definiteness, the paper's cone Sym⁺. The profile barenblatt is ϱ_α, with the positive part written as max(·, 0). The rotated density is x ↦ ϱ_α(Rᵀ x), encoded by R.transpose.mulVec.
+The Lean statement asserts that some probability measure with this density is a minimizer: its energy is at most the energy of every probability measure. The paper says "the minimizer". Uniqueness is Corollary 2.6, obtained from the strict convexity in Proposition 2.5, and is used at the end of the proof of Theorem A; the Lean statement does not separately assert uniqueness. The squared semi-axes α are unique for a fixed diagonalization, by Proposition 4.1.
+Not formalized: Theorems B, C and D, which treat even homogeneous perturbations of the kernel and the range 1 < s ≤ 2. This is a preprint.
+"""
+informal_solution = """
+Thierry Goudon, arXiv:2612.50968v1, Section 4, using Proposition 2.5 and Corollary 2.6 from Section 2.
+Step 1 (reduction to diagonal confinement; Section 4). The kernel E_s is radial, so E_s(Rx) = E_s(x) for orthogonal R. A probability density ρ minimizes ℰ_Λ if and only if x ↦ ρ(Rᵀ x) minimizes the energy with confinement Rᵀ Λ R. Choosing R so that Rᵀ Λ R is diagonal therefore reduces the problem to diagonal Λ, and one looks for a minimizer supported on an ellipsoid with axes along the coordinate directions. Write Λ = R diag(1/λ_1^2, …, 1/λ_N^2) Rᵀ.
+Step 2 (the function V; Section 4, equation (18)). For 0 < s < N/2 define V(α) = (2 − s)^{-1} (N/2 + 1 − s)^{-1} ∫_0^∞ τ^{s-1} ∏_k (τ + α_k)^{-1/2} dτ on (0, ∞)^N. Its Hessian is positive definite, so V is strictly convex. For 0 < s < 1, V and its derivatives express the potential E_s ∗ u_A and the mass of the profile u_A (equation (19)).
+Step 3 (Euler–Lagrange form; equation (20)). The normalized profile ϱ_α is a probability density, and E_s ∗ ϱ_α − ∑_j (∂_j V(α)) x_j^2 − V(α) is nonnegative on ℝ^N and vanishes on the ellipsoid ∑_k x_k^2/α_k ≤ 1.
+Step 4 (variational choice of α; Proposition 4.1). Extend V to [0, ∞)^N \ {0}. For λ_k > 0 the function j(α) = V(α) + ∑_k α_k/λ_k^2 has a unique minimizer. Since s < 1 ≤ 3/2, Proposition 4.1(iii) places this minimizer in (0, ∞)^N, and Proposition 4.1(ii) characterizes it by −∇V(α) = (1/λ_1^2, …, 1/λ_N^2).
+Step 5 (conclusion; proof of Theorem A). With this α, equation (20) becomes the Euler–Lagrange relations (8)–(9) for the diagonal confinement, with equality on the support. Rotating back, the density x ↦ ϱ_α(Rᵀ x) satisfies the Euler–Lagrange relations for ℰ_Λ. Corollary 2.6 then says that it is the unique minimizer of ℰ_Λ over 𝒫(ℝ^N). The same corollary shows that the matrix A = R A_α Rᵀ solving (21) is unique.
+"""
