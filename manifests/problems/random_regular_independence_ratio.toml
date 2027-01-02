@@ -1,5 +1,5 @@
 id = "random_regular_independence_ratio"
-title = "Csóka–Harangi: the independence ratio of random regular graphs equals the 1-RSB prediction"
+title = "Csóka–Harangi: the independence ratio of random regular graphs equals the 1-RSB prediction for every degree at least 20"
 module = "LeanEval.Probability.RandomRegularIndependenceRatio"
 holes = ["RandomRegularIndependenceRatio.random_regular_independence_ratio"]
 status = "draft"
@@ -8,4 +8,18 @@ group = "formalization-evaluation"
 statement_revision = 1
 tags = []
 submitter = "AIandLabor"
-source = "Endre Csóka and Viktor Harangi, The independence ratio of random regular graphs and the limits of factors of iid, arXiv:2612.51040v1 (31 December 2026), Theorem 1.1."
+source = "Endre Csóka and Viktor Harangi, The independence ratio of random regular graphs and the limits of factors of iid, arXiv:2612.51040v1 (31 December 2026), Theorem 1.1 (p. 2; upper bound from Sections 2–3, lower bound from Sections 5–7). Preprint."
+notes = """
+Theorem 1.1 states that for every d ≥ 20 one has ρ_d = A_d. For n > d with nd even, G_{n,d} is uniform among simple d-regular graphs on {1, …, n}, and I(G) is the independence number. The constant ρ_d is defined by I(G_{n,d})/n → ρ_d in probability as n → ∞, which is known from the interpolation theorem of Bayati, Gamarnik and Tetali [BGT, Theorem 3]. The Lean predicate IndependenceRatioLimit d ρ encodes this convergence in probability along those n, by requiring that the proportion of d-regular graphs with |I(G)/n − ρ| > ε tends to 0 for every ε > 0. The existential quantifier over ρ records that the limit is ρ_d.
+The prediction is A_d = min_{λ > 1, 0 ≤ u ≤ 1} [log(1 + (λ − 1)(1 − u)^d) − (d/2) log(1 − (1 − λ^{-1}) u^2)] / log λ, following [H, Eq. (2)]. The Lean definition rsbPrediction is the infimum of the set of values of this expression, which agrees with the minimum when the minimum is attained.
+The upper bound ρ_d ≤ A_d for d ≥ 3 is due to interpolation, observed by Barbier, Krzakala, Zdeborová and Zhang and proved for every d ≥ 3 by Lelarge and Oulamara. Harangi proved ρ_d < A_d for 3 ≤ d ≤ 19. Ding, Sly and Sun proved ρ_d = A_d for all sufficiently large d. The paper proves the conjectured range d ≥ 20. The proof is computer-assisted, with certificates checked by integer arithmetic (Appendix M). This is a preprint.
+Not formalized: the numerical bounds 0.19480887448551 < ρ_20 < 0.19480887448552, and the results on factors of iid.
+"""
+informal_solution = """
+Endre Csóka and Viktor Harangi, arXiv:2612.51040v1, Sections 1.4 and 2–7.
+Step 1 (upper bound; Sections 2 and 3). Following Ding, Sly and Sun, vertices of an independent set are successively paired with neighbours that can replace them. The paired vertices are free, and the unpaired vertices of the independent set are fixed. The resulting frozen configuration is described by a star at each vertex, and the order of pairing constrains the edges between pairs. Counting configurations subject to this constraint, and maximizing the entropy at a given pair density (Sections 3.1 and 3.2), recovers ρ_d ≤ A_d for d ≥ 20 and identifies the star distribution in the equality case.
+Step 2 (local limit; Theorem 4.1). For d ≥ 20, Theorem 4.1 identifies the local limit of these markings for asymptotically maximum independent sets on typical random regular graphs. In that limit the branches are independent conditional on the central star.
+Step 3 (lower bound criterion; Sections 5 and 6). A pairing is sampled together with a marking whose star frequencies are close to a prescribed law, allowing a small proportion of incompatible edges. As that proportion tends to zero, the marking yields an independent set of the required density up to a vanishing error. Transfer to the uniform pairing model reduces, by exponential concentration, to showing that the relative entropy per vertex of the pairing law with respect to the uniform law tends to zero. Conditionally independent copies of the marking, and a reversible change of partners at a uniform vertex, give a distributional equation for the conditional probabilities (Section 5). Theorem 5.1 is the planting criterion. Sections 6.1–6.7 bound the relative entropy by counting types, sampling observations, using a reversible switch, passing from tables to branch weights, removing the noise, and cancelling entropy terms.
+Step 4 (verification for d ≥ 20; Section 7.1). The criterion is checked at the star law p_* corresponding to A_d. The scalar equation has Σ = 0 and D_s = D_2 g < 1, and the resulting inequalities are verified with computer-assisted certificates checked by integer arithmetic (Appendix M). This gives ρ_d ≥ A_d.
+Step 5 (conclusion). Together with the upper bound of Step 1, ρ_d = A_d for every d ≥ 20.
+"""
