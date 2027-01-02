@@ -1,0 +1,15 @@
+id = "operator_monotone_near_order"
+title = "Stanković: operator monotone comparison implies the near-order power inequality"
+module = "LeanEval.Analysis.OperatorMonotoneNearOrder"
+holes = ["OperatorMonotoneNearOrder.operator_monotone_near_order"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Hranislav Stanković, Operator monotone functions, the near order, and extensions of the Fong–Tsui theorem, arXiv:2612.10021v1 (6 December 2026), Theorem 3.2."
+notes = "Operator monotonicity on [0, ∞) is the standard matrix condition: for every size, A ≤ B implies f(A) ≤ f(B) for positive semidefinite complex matrices, with the continuous functional calculus cfc f. Continuity is required on [0, ∞), matching the paper's continuous operator monotone functions. Non-constancy is witnessed by two points of [0, ∞). Positive operators and the Loewner order use the C*-order on H →L[ℂ] H. Powers and the square root use cfc and CFC.sqrt. The inequality is the form (Y^s X^{2s} Y^s)^{1/2} ≤ Y^{2s} of (12), which the paper identifies with |X^s Y^s| ≤ Y^{2s}. The hypothesis f(X) ≤ f(Y) is cfc f X ≤ cfc f Y; continuity of f on the spectra, which lie in [0, ∞) because X and Y are positive, is part of the continuous functional calculus."
+informal_solution = """
+Stanković (arXiv:2612.10021v1) fixes s ≥ 1/2 and sets g(t) = f(t^{1/(2s)}). The map t ↦ t^{1/(2s)} is operator monotone on [0, ∞), so g is a non-constant continuous operator monotone function, hence strictly increasing and operator concave. For invertible X and Y the inequality reduces, by the Hansen–Pedersen–Jensen inequality and a spectral-radius argument (Lemma 3.1), to the comparison of the norms of Y^{-s} X^s. The non-invertible case follows by applying the invertible case to X + εI and Y + εI and letting ε ↓ 0. Optimality of s ≥ 1/2 is Corollary 3.5, by a 2×2 kernel computation; that optimality statement is not part of this problem.
+"""
